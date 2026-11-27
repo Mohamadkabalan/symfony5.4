@@ -69,7 +69,7 @@ class CheckoutController extends AbstractController
 
   private function sendEmailConfirmation(Order $order, MailerInterface $mailer){
     $email = (new TemplatedEmail())
-      ->from('admin@example.com')
+      ->from($this->getParameter('app.mailer_from'))
       ->to(new Address($order->getEmail(), $order->getName()))
       ->subject('Order confirmation')
       ->htmlTemplate('emails/order.html.twig')
